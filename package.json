@@ -1,0 +1,22 @@
+{
+  "name": "pi-goal-lean",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "On-demand goal tools under /autogoal, separate from PiDeck /goal.",
+  "repository": "github:QUNIXNG/pi-goal-lean",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@narumitw/pi-goal": "0.58.2"
+  }
+}
