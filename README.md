@@ -16,6 +16,20 @@ pi install git:github.com/QUNIXNG/pi-goal-lean
 pi update --extension git:github.com/QUNIXNG/pi-goal-lean
 ```
 
+### PiDeck 0.14.6 与官方目标模式共存
+
+PiDeck 会按已启用包的来源名匹配 `goal`。安装后，把 `~/.pi/agent/settings.json` 中本包的条目替换为下面的对象，并将独立入口追加到顶层 `extensions`。保留其他条目。旧版 `@narumitw/pi-goal` 若仍单独安装，也要为其设置同样的四个空数组。
+
+```json
+{
+  "packages": [
+    { "source": "git:github.com/QUNIXNG/pi-goal-lean", "extensions": [], "skills": [], "prompts": [], "themes": [] }
+  ],
+  "extensions": ["./git/github.com/QUNIXNG/pi-goal-lean/continuous-task.ts"]
+}
+```
+
+保留 Git 包用于更新。重新启用 PiDeck 内置目标模式，重启后检查「＋ → 模式 → 目标」和 `/autogoal`。卸载前先移除独立入口。
 重新打开会话。要回退，运行 `pi remove git:github.com/QUNIXNG/pi-goal-lean` 并重新启用原入口。
 
 ## 本地核验

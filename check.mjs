@@ -26,6 +26,18 @@ try {
   const [ext] = extensions;
   assert(ext.commands.has('autogoal') && !ext.commands.has('goal'));
   assert(ext.tools.has('goal_complete'));
+  // 独立入口不能与已被过滤的包入口重合。可选加载真实的 PiDeck 内置扩展。
+  const entry = resolve(import.meta.dirname, 'continuous-task.ts');
+  assert(!pkg.pi.extensions.some(file => resolve(import.meta.dirname, file) === entry));
+  const paths = [entry];
+  if (process.env.PIDECK_GOAL) paths.push(resolve(process.env.PIDECK_GOAL));
+  const desktop = await loadExtensions(paths, tmp);
+  assert.deepEqual(desktop.errors, []);
+  assert.equal(desktop.extensions.length, paths.length);
+  const owners = name => desktop.extensions.filter(item => item.commands.has(name));
+  assert.equal(owners('autogoal').length, 1);
+  assert.equal(owners('goal').length, paths.length - 1);
+  assert(!owners('autogoal')[0].commands.has('goal'));
   console.log(pkg.name, 'OK');
 } finally {
   rmSync(tmp, { recursive: true, force: true });
